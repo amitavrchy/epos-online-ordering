@@ -1,0 +1,31 @@
+:root { color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, sans-serif; background: #f6f7f9; color: #1f2933; }
+.hero { background: #1f3a5f; color: #fff; padding: 32px 24px; }
+.hero h1 { margin: 0 0 4px; }
+.hero p { margin: 0; opacity: .85; }
+.layout { display: grid; grid-template-columns: 1fr 360px; gap: 24px; padding: 24px; max-width: 1200px; margin: 0 auto; }
+.category h2 { margin: 16px 0 8px; }
+.items { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+.item { background: #fff; border-radius: 10px; padding: 14px; display: flex; justify-content: space-between; gap: 12px; box-shadow: 0 1px 2px rgba(0,0,0,.06); }
+.item h3 { margin: 0 0 4px; font-size: 16px; }
+.item p { margin: 0 0 6px; color: #616e7c; font-size: 14px; }
+button { cursor: pointer; border: 1px solid #cbd2d9; background: #fff; border-radius: 8px; padding: 8px 12px; }
+.item button { align-self: center; background: #1f3a5f; color: #fff; border: none; }
+.basket { background: #fff; border-radius: 10px; padding: 16px; align-self: start; position: sticky; top: 16px; }
+.basket h2 { margin-top: 0; }
+.toggle { display: flex; gap: 8px; margin-bottom: 12px; }
+.toggle button { flex: 1; }
+.toggle .active { background: #1f3a5f; color: #fff; }
+.basket ul { list-style: none; padding: 0; margin: 0; }
+.basket li { display: grid; grid-template-columns: 1fr auto 60px; gap: 8px; align-items: center; padding: 6px 0; border-bottom: 1px solid #eee; }
+.qty { display: flex; gap: 6px; align-items: center; }
+.qty button { padding: 2px 8px; }
+.basket dl div { display: flex; justify-content: space-between; margin: 4px 0; }
+.basket .grand { font-weight: 700; font-size: 18px; border-top: 2px solid #1f3a5f; padding-top: 6px; }
+.basket form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.basket input { padding: 10px; border: 1px solid #cbd2d9; border-radius: 8px; font-size: 15px; }
+.checkout { background: #2e8b57; color: #fff; border: none; padding: 12px; font-size: 16px; }
+.muted { color: #7b8794; display: block !important; }
+.result { margin-top: 8px; }
+@media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .basket { position: static; } }

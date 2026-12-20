@@ -29,3 +29,11 @@ button { cursor: pointer; border: 1px solid #cbd2d9; background: #fff; border-ra
 .muted { color: #7b8794; display: block !important; }
 .result { margin-top: 8px; }
 @media (max-width: 900px) { .layout { grid-template-columns: 1fr; } .basket { position: static; } }
+
+.toggle{flex-wrap:wrap} .basket label{display:grid;gap:6px} button:disabled{opacity:.55;cursor:default} .result{overflow-wrap:anywhere}
+
+.dark {background:#101925;color:#fafbff;min-height:100vh;color-scheme:dark}
+.dark .basket,.dark .item {background:#222e40;color:#fafbff}
+.dark .item p {color:#c5d1df}
+.dark button:not(.active):not(.checkout) {background:#294562;color:white}
+.kiosk button {min-width:70px;min-height:52px;font-size:18px}

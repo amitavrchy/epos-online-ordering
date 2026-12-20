@@ -6,6 +6,7 @@ export interface MenuItem {
   description?: string;
   price: number;
   category: string;
+  available?:boolean;
 }
 
 export const DEMO_MENU: MenuItem[] = [
@@ -17,27 +18,20 @@ export const DEMO_MENU: MenuItem[] = [
   { id: "m6", name: "Water", price: 1, category: "Drinks" },
 ];
 
-/** Loads the menu from epos-backend; falls back to demo data while the API has no data. */
-export async function fetchMenu(): Promise<MenuItem[]> {
-  try {
-    const res = await fetch(API_URL + "/products", { cache: "no-store" });
-    if (!res.ok) return DEMO_MENU;
-    const items = (await res.json()) as Array<Partial<MenuItem>>;
-    if (!Array.isArray(items) || items.length === 0) return DEMO_MENU;
-    return items.map((i, idx) => ({
-      id: String(i.id ?? idx),
-      name: i.name ?? "Item",
-      description: i.description,
-      price: Number(i.price ?? 0),
-      category: i.category ?? "Menu",
-    }));
-  } catch {
-    return DEMO_MENU;
-  }
+export interface Store {
+ id:string; title:string; logoUrl?:string;coverUrl?:string;gallery:string[];tagline?:string;darkTheme:boolean; description?:string; colour?:string; currency:string; deliveryFee:number; minimumOrder:number; radiusKm:number; servicePrice:number; deposit:number; menu:MenuItem[];
+}
+export async function fetchStore(id:string):Promise<Store|null>{
+ if(!/^[a-f0-9-]{36}$/i.test(id))return null
+ try{
+   const res=await fetch(API_URL+'/v1/shop/'+id,{cache:'no-store'})
+   return res.ok?await res.json() as Store:null
+ }catch{return null}
 }
 
 export interface OnlineOrderPayload {
-  fulfilment: "collection" | "delivery";
+  storeId:string; kiosk?:boolean; tableId?:string; total:number; slot?:string; covers?:number;latitude?:number;longitude?:number;
+  fulfilment: "collection" | "delivery" | "table" | "booking";
   customer: { name: string; phone: string; email?: string; address?: string };
   items: Array<{ productId: string; quantity: number }>;
   notes?: string;
@@ -45,14 +39,14 @@ export interface OnlineOrderPayload {
 
 export async function placeOrder(order: OnlineOrderPayload): Promise<{ ok: boolean; reference?: string; message?: string }> {
   try {
-    const res = await fetch(API_URL + "/orders/online", {
+    const res = await fetch(API_URL+'/v1/shop/'+order.storeId+'/orders', {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(order),
     });
-    if (!res.ok) return { ok: false, message: "The ordering service returned " + res.status };
-    const body = (await res.json()) as { reference?: string; id?: string };
-    return { ok: true, reference: body.reference ?? body.id };
+    if(!res.ok)return {ok:false,message:(await res.json()).message||'Check the order and retry'};
+    const body = (await res.json()) as { reference?: string; id?: string;status:string };
+    return { ok: true, reference: body.status+' · '+(body.reference ?? body.id) };
   } catch {
     return { ok: false, message: "Could not reach the ordering service" };
   }
